@@ -233,6 +233,84 @@ Cross-cutting (before or with 13):
       release, and every attribution line prints it) — every layer and card that shows a dataset
       says which release it is ("Hotmaps — static, 2015 base year").
 
+## From the December 2026 readings — candidates, not scheduled
+
+Recorded 14 December 2026. Sources, figures and page numbers are in
+`docs/references.md` ("Readings received December 2026"); neither PDF is
+committed (the checklist states no licence; the paper is cited).
+
+### Black Swan Lab, *Don't Overpay* (checklist of TEN design decisions)
+
+Where the tool already agrees: 300 tons minimum (phase 09), mixing buildings
+that heat and cool (site metrics), waste heat and wastewater as sources
+(phase 13), the 40–90 °F loop (phase 08), glycol flagged (phase 08), the
+network against building-level heat pumps on the winter peak (phase 10).
+
+- [ ] **C1 Learn: "Designing for cost"** (S) — the checklist's principles as
+      statements of fact on Learn, cited: half-peak sizing (>85% of the year
+      met), cancel a third of the peak, bore heat ~2× waste heat or
+      wastewater per unit, wastewater and waste-heat rules of thumb, 300 tons
+      ≈ 100 homes, Synapse's 25–62% lower local electric peak, glycol's
+      costs and 20% floor, distributed sources, measure at every connection.
+      Ownership, financing, ITC, pipe depth, bidding and peer review as one
+      "outside this tool" line. Black Swan Lab named on Learn only.
+- [ ] **C2 Peak cancelled** (S) — a site and design figure: the share of the
+      network's peak that load diversity cancels, against the checklist's
+      one third. Proposed definition (ours, to state on Learn): 1 − peak
+      hourly NET loop demand ÷ peak hourly GROSS (heating draw + cooling
+      rejection). A Site features row and a line on the balancing card.
+- [ ] **C3 Half-peak sizing** (M) — show the share of the year's loop energy
+      the network's own sources meet; a "Half the peak" challenge (sources
+      at most 50% of peak, at least 85% of annual loop energy from them,
+      backup hours capped); an option on Suggest a starting design. **Owner
+      decision:** the checklist's backup is the buildings' existing boilers
+      and towers (gas, emitting); the tool's is electric resistance. Keep
+      resistance, or add an "existing boiler" backup with its own carbon?
+- [ ] **C4 Wastewater ΔT** (S) — the tool takes 3 K (5.4 °F) off CWNS
+      **design** flow; the checklist takes 3 °F (1.7 K) off **average daily**
+      flow. Ours is ~1.8× theirs before the design-vs-average gap. **Owner
+      decision:** align to 3 °F, keep 3 K, or let the player choose. Either
+      way, a test that pins the checklist's own example (10 MGD, 3 °F ≈ half
+      the peak of ~1,000 homes) against the tool's homes.
+- [ ] **C5 Check the rules of thumb against the model** (S) — a test, not a
+      feature: 1 MW of continuous waste heat ≈ half the peak heating of ~300
+      homes; 300 tons ≈ 100 homes and a few stores. Record where the tool's
+      zone-5A single-family peak sits against both.
+- [ ] **C6 Cost, if ever** (decision only) — the tool has no cost model and
+      says a score is not a saving. The checklist's figures ($12,000+ per
+      borehole ton in MA, 3.6× IOU premium) could drive an indicative
+      "shared-infrastructure tons by source" meter, or stay on Learn. **Owner
+      decision**; recommended: Learn only for now.
+
+### Darvishvand, Huang & Hewitt 2027 (residential archetypes, CC BY 4.0)
+
+UK EPC data, so the archetypes do not transfer; the method does. The tool's
+homes are three archetypes (single-family, small and large multifamily)
+calibrated to ResStock, with age entering only as a fitted envelope factor.
+
+- [ ] **R1 Segment homes by age × built form** (M–L) — the paper's first step.
+      Fit residential calibration per archetype × zone × vintage band from
+      ResStock (`in.vintage`, `in.geometry_building_type_recs` are already in
+      the extract's stream) instead of one clamped vintage factor, and add
+      **single-family attached (rowhouse/terrace)** as an archetype: OSM
+      `building=terrace` or `house` footprints sharing walls (NSI carries
+      no attachment flag the tool reads), ResStock "Single-Family Attached". Re-runs `calibrate:fit`; the
+      tour and every pinned figure re-checked.
+- [ ] **R2 Representativeness check** (S–M) — the paper's validation idea: a
+      back-end check, like `validate:autobem`, comparing the tool's classified
+      residential mix (type, age band) on fixture counties with ResStock's
+      county distribution, reported as total variation distance. Never in
+      the app or `npm test`.
+- [ ] **R3 Home retrofit by component** (L) — the paper finds the features
+      that separate homes change with age (loft insulation, glazing, walls
+      before 1919; floors and cavity walls 1950–73; heating system and loft
+      after 2000). Replace the single envelope multiplier for homes with
+      component retrofits (attic, windows, walls, air sealing) drawn from
+      ResStock's upgrade packages, available by age band.
+- [ ] **R4 What does not transfer** (note) — no US national EPC equivalent;
+      city disclosure (NYC LL84, Boston BERDO) covers large buildings only,
+      so building-by-building home data stays federal (NSI) and OSM.
+
 ## Phases 13–17 plan
 
 Planning only (30 September 2026). Each phase extends a pattern the tool

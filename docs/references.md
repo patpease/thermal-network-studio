@@ -160,3 +160,112 @@ it links, read 26 Sep 2026.
 - *Thermal Energy Network Opportunities Chart*: wastewater plants, planned
   street openings, open land for bore fields, refrigeration, food and
   beverage manufacturing, water bodies, substations.
+
+## Readings received December 2026
+
+Recorded on 14 December 2026, for the backlog items "From the December 2026
+readings" in `BACKLOG.md`. Neither document is redistributed here: the
+checklist states no licence, and the paper is cited rather than copied. The
+SHA-256 of each file as received is kept, so a later edition can be told
+apart. Page numbers are the documents' own.
+
+### Black Swan Lab — Don't Overpay: A Checklist of Smart Design Decisions for Thermal Energy Networks
+
+Audrey Schulman, Black Swan Lab, November 2026, with credit to Cary Smith of
+Sound Geothermal and Colorado Mesa University data. 35 pages. No licence is
+stated.
+<https://static1.squarespace.com/static/68644436a24d4729c1dae3bc/t/6b1a9acc4f0d4807c20fe70e/1796905676705/Don%27t-Overpay-A-Checklist-of-Smart-Design-Decisions-for-TENs-Dec.pdf>
+SHA-256 `a442ead27403289493587dfaf7fd03f3887f5c5c1f8f2f76195b4cb3d95adc8b`.
+
+Audience: regulators, utility executives, advocates and engineers new to
+ambient TENs; Massachusetts-centric. Savings quoted are construction cost of
+the shared infrastructure only (pipes and thermal source), not building
+retrofits, design or O&M (p. 10, 12).
+
+The checklist, with the figures it gives:
+
+- **Ownership** (p. 12–18): an investor-owned utility should not own the
+  whole TEN. IOU-proposed shared infrastructure costs 3.6× per ton of
+  design-day peak what public or campus owners spend (18 IOU and 12 non-IOU
+  projects, 2026 dollars, retrofits stripped out; a forthcoming Black Swan Lab
+  paper). IOU capital (WACC ~7.6% after tax, ~9.7% grossed up, 40-year
+  recovery) turns $1 M into ~$2.9 M paid by customers. ITC 30–50% for
+  geothermal heat pump property through 2032. Hybrid models: IOU owns
+  distribution, a competitive market or state authority owns the thermal
+  source.
+- **Don't install a tiny TEN** (p. 19): at least 300 tons of shared load;
+  300 tons is roughly 100 average homes and a few small stores. Whisper
+  Valley: phases of at least 200 units halve shared-infrastructure cost per
+  building.
+- **Connect buildings with diverse energy needs** (p. 20–21): aim for load
+  diversity that cancels **at least a third of the network's peak**. Loop
+  water stores heat: 8.33 Btu/°F·gal; 100,000 gal over 30 °F ≈ 250 therms.
+- **Use the least expensive non-emitting source** (p. 22–23): bore heat costs
+  on average more than twice as much per unit delivered as waste heat or
+  wastewater (Thermal Energy Insight, Benchmarking & Budgeting, April 2026).
+  Wastewater runs 50–90 °F; **10 million gallons a day changed by 3 °F meets
+  about half the peak of roughly 1,000 homes**. **1 MW of continuous waste
+  heat meets about half the peak heating of roughly 300 homes.** Open-loop
+  water is usually cheaper than closed-loop.
+- **Repurpose an existing chiller network** (p. 24): about 3 gpm per ton, the
+  same flow as an ambient TEN.
+- **Meet only 50% of the annual peak** (p. 25–27): a network sized for half
+  the peak meets all heating and cooling for **over 85% of the year**
+  (footnote 47: 87.5% at a 57.5 °F balance point, Boston, bin method); each
+  added ton of borehole capacity in Massachusetts can cost over $12,000
+  (Framingham's second loop: 250 tons budgeted over $3 M). Existing boilers
+  and cooling towers cover the peak; Cambridge's Pacific Park study cut
+  boreholes 35% by designing to 99% rather than 100%.
+- **Replace backup assets with efficient electric ones when they die**
+  (p. 28); **measure loop temperature at every interconnection** (p. 28).
+- **Distribute thermal sources evenly** (p. 29–30): dispatch nearest and
+  lowest-energy first — heat inside the building, then the loop, then a
+  thermal source, then backup. Spreading bores round a perimeter saved
+  34–43% of drilling (ORNL/OSU, 2022). Colorado Mesa University's loop stays
+  near 60 °F at 10 °F outdoor.
+- **Don't let one building set the loop temperature** (p. 31): a booster heat
+  pump at that building instead.
+- **Pipe depth** (p. 31): trench shoring from about 5 ft adds cost; model the
+  optimum. **A demand-reduction button** (p. 31–32): shed pumps at grid peak;
+  CMU was paid by Xcel to do so. **Technical peer review** at the start, 30%
+  and 70% of design (p. 32).
+- **Enabling growth** (p. 33): size mains for future customers; stub out for
+  new loops. **Glycol** (p. 33–34): lowers heat capacity and raises pumping;
+  insulate exposed runs instead; if used, at least 20% or it corrodes metal.
+- **Bids** (p. 34): no competitive bid without 100% drawings, or use
+  progressive design-build or CMAR.
+- Cited elsewhere in the paper (p. 16): Synapse found a TEN cuts the local
+  electric peak **25% to 62%** against the same buildings on air-source heat
+  pumps.
+
+### Darvishvand, Huang & Hewitt — Representative residential building archetypes for urban building energy modelling
+
+L. Darvishvand, M. J. Huang, N. J. Hewitt. "Representative residential
+building archetypes for urban building energy modelling: a data-driven
+framework integrating explainable artificial intelligence." *Energy &
+Buildings* 376 (2027) 118670. <https://doi.org/10.1016/j.enbuild.2026.118670>.
+Open access, CC BY 4.0. Data available on request (p. 16).
+SHA-256 of the copy received
+`303ccafab1fd61f413cf88824e0f693197edab3d8929ade02af5fc1c33c6c9a1`.
+
+- **Data** (p. 4): Northern Ireland EPCs (519,211 records, 351,200 after
+  cleaning, ~42% of dwellings) joined to the Land & Property Services
+  register (833,570 dwellings) for stock counts.
+- **Method** (p. 3–6): segment by construction age band × property
+  type–built form (detached, semi-detached, terrace, flat by floor), then
+  k-modes clustering within each segment on categorical envelope and system
+  features; features screened by correlation, SHAP importance against an
+  XGBoost model of primary energy use, and domain knowledge; a minimum
+  cluster size n_min = max(n_abs, α·N_s); the number of clusters chosen by
+  Silhouette, Calinski–Harabasz or Davies–Bouldin.
+- **Validation** (p. 6–7): total variation distance between the original and
+  reconstructed stock for each characteristic, and MAE/NMAE of primary energy
+  use intensity — not only internal cluster indices.
+- **Findings** (p. 13–15): heating-system type and controls differentiate
+  archetypes in every period; which envelope features matter changes with age
+  — loft insulation, glazing and wall construction before 1919; floors, loft
+  and cavity walls in 1950–1973; heating system and loft alone in 2000–2006.
+  Davies–Bouldin gave the most archetypes and best preserved the stock's
+  characteristics; all three gave similar energy reconstruction error.
+- **Transferability** (p. 15): the workflow, not the archetypes, transfers;
+  without EPCs it needs another stock source and a local energy indicator.
