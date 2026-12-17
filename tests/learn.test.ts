@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { calibrationWeather } from '../scripts/calibrate/weatherFixture';
 import { challengeById } from '../src/challenges/challenges';
-import { challengeSiteFact, REFERENCES, sections, siteFacts } from '../src/education/learn';
+import { challengeSiteFact, LOOP_FIGURE_SIZE, loopFigure, REFERENCES, sections, siteFacts } from '../src/education/learn';
 import type { Formatters } from '../src/education/learn';
 import { runScenario } from '../src/engine/scenario';
 import { siteForCounty } from '../src/relay/relay';
@@ -86,5 +86,40 @@ describe('facts about the drawn site', () => {
     expect(challengeSiteFact(challengeById('waste-not')!, site, metrics, ft)).toMatch(/^This site: \d+ waste heat or water sources? within 1,320 ft\.$/);
     expect(challengeSiteFact(challengeById('waste-not')!, site, metrics, m)).toMatch(/within 402 m\.$/);
     expect(challengeSiteFact(challengeById('half-carbon')!, site, metrics, ft)).toBeNull();
+  });
+});
+
+describe('the network drawn as a loop', () => {
+  const ip = loopFigure(fmt('ip'));
+  const si = loopFigure(fmt('si'));
+
+  it('has six steps, each with a source, alt text and a drawing in public/', () => {
+    expect(ip).toHaveLength(6);
+    for (const s of ip) {
+      expect(s.alt.length).toBeGreaterThan(10);
+      for (const r of s.refs) expect(REFERENCES[r]).toBeDefined();
+      const svg = readFileSync(resolve(import.meta.dirname, '../public', s.src.slice(1)), 'utf8');
+      expect(svg).toMatch(/^<\?xml[^]*<svg /);
+      expect(svg).toContain(`width="${LOOP_FIGURE_SIZE.width}" height="${LOOP_FIGURE_SIZE.height}"`);
+    }
+  });
+
+  it('prints the loop band in the units shown, never inside the drawing', () => {
+    expect(ip[0]!.text).toContain('°F');
+    expect(si[0]!.text).toContain('°C');
+    expect(si[0]!.text).not.toContain('°F');
+    for (const s of ip) {
+      const svg = readFileSync(resolve(import.meta.dirname, '../public', s.src.slice(1)), 'utf8');
+      expect(svg).not.toMatch(/°[FC]/);
+    }
+  });
+
+  it('draws with no script and fetches nothing: fonts are embedded', () => {
+    for (const s of ip) {
+      const svg = readFileSync(resolve(import.meta.dirname, '../public', s.src.slice(1)), 'utf8');
+      expect(svg).not.toMatch(/<script/i);
+      expect(svg).not.toMatch(/\b(?:href|src)=["']?https?:/i);
+      expect(svg).not.toMatch(/url\((?!data:|#)/);
+    }
   });
 });

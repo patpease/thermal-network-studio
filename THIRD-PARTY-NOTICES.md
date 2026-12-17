@@ -21,3 +21,14 @@ Runtime dependencies bundled into the site. Listed by hand; a generator is a bac
 | OpenFreeMap / OpenMapTiles | Basemap tiles and glyphs, loaded by the browser. "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" on the map. |
 | U.S. Census Bureau geocoder | Point → county at run time. Public. |
 | NLR spatial tract lookup (ComStock 2025 R3) | County → climate zone, `src/engine/generated/counties.ts`. |
+
+## Figures
+
+The Learn tab's loop drawing (`public/learn/ten-loop-*.svg`, source in
+`docs/explainers/ten-loop/`).
+
+| Component | Licence |
+|---|---|
+| [Sketchy](https://github.com/ddkbs/sketchy) v0.3.0, © 2026 ddkbs — the drawings | MIT |
+| [Kalam](https://fonts.google.com/specimen/Kalam), Indian Type Foundry — embedded subset | SIL Open Font License 1.1 |
+| [Lucide](https://lucide.dev) icons, © Lucide Contributors | ISC |

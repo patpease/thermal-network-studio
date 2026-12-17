@@ -1,0 +1,40 @@
+title The same network, drawn as a loop
+subtitle Orange is heat going in or drawn out for heating; blue is heat put into the loop by cooling, or taken away
+draw net 230x150 : Ten buildings, one loop, four plants
+slider a 0..1 = 0 hidden
+curve pipe 45,40 185,40 195,50 195,100 185,110 45,110 35,100 35,50 45,40 width=5 color=gray stage=1 ~ ambient loop
+repeat i=0..7: object drop w{i+1} 0,0 5 color=blue along=pipe@(a/8+i/8) stage=6
+object house hA 60,16 12 stage=2 ~ Homes A
+object house hB 88,16 12 stage=2 ~ Homes B
+icon apt 116,16 building 12 stage=2 ~ Apartments
+icon sch 144,16 school 12 stage=2 ~ School
+icon lib 172,16 library 12 stage=2 ~ Library
+arrow ha1 60,38 60,25 color=orange width=2 stage=2
+arrow hb1 88,38 88,25 color=orange width=2 stage=2
+arrow ap1 116,38 116,25 color=orange width=2 stage=2
+arrow sc1 144,38 144,25 color=orange width=2 stage=2
+arrow li1 172,38 172,25 color=orange width=2 stage=2
+icon off 60,134 briefcase 12 stage=3 ~ Office
+icon shp 88,134 shopping-cart 12 stage=3 ~ Supermarket
+icon rnk 116,134 snowflake 12 stage=3 ~ Ice rink
+icon lab 144,134 flask-conical 12 stage=3 ~ Lab
+icon cln 172,134 hospital 12 stage=3 ~ Clinic
+arrow of1 60,125 60,112 color=blue width=2 stage=3
+arrow sh1 88,125 88,112 color=blue width=2 stage=3
+arrow rk1 116,125 116,112 color=blue width=2 stage=3
+arrow lb1 144,125 144,112 color=blue width=2 stage=3
+arrow cl1 172,125 172,112 color=blue width=2 both stage=3
+icon sew 12,60 droplets 12 stage=4 ~ Sewer heat
+icon dc 12,90 server 12 stage=4 ~ Data centre
+arrow sw1 19,60 33,60 color=orange width=3 stage=4
+arrow dc1 19,90 33,90 color=orange width=3 stage=4
+icon twr 218,60 fan 12 stage=5 ~ Cooling tower
+icon riv 218,90 waves 12 stage=5 ~ River
+arrow tw1 197,60 211,60 color=blue width=3 stage=5
+arrow rv1 197,90 211,90 color=blue width=3 stage=5
+step The loop: one ring of water under the street, held between two temperatures | net=1 net[pipe]
+step Heating: homes, apartments, the school and library draw heat from the loop | net=2
+step Cooling: the office, supermarket, rink and lab put heat into it; the clinic does both | net=3
+step Winter top-up: sewer water and the data centre add heat when draw beats supply | net=4 net[sew] net[dc]
+step Summer relief: the tower and the river take heat away when there is too much | net=5 net[twr] net[riv]
+step One loop: water carries heat round, so one building's waste is another's heating | net=6 a=1

@@ -290,6 +290,42 @@ export const LEARN_COPY = {
   labels: { licence: 'Licence', shareAlike: 'Share-alike: a database made from it carries the same licence.', release: 'Release', updated: 'Updated', credit: 'Credit', use: 'Used for' },
 } as const;
 
+/** The Learn tab's drawing of a network as a loop (docs/explainers/ten-loop). */
+export const LOOP_COPY = {
+  heading: 'The network, drawn as a loop',
+  intro: 'Ten buildings and four plants on one loop. Orange arrows are heat drawn for heating or added by a plant; blue arrows are heat put in by cooling or taken away by a plant.',
+  steps: [
+    {
+      text: (lo: string, hi: string) => `The loop: one ring of water under the street, held between ${lo} and ${hi}.`,
+      alt: 'A grey loop of pipe drawn as a rounded rectangle.',
+    },
+    {
+      text: () => 'Heating: two groups of homes, the apartments, the school and the library take heat from the loop.',
+      alt: 'Five buildings above the loop, each with an orange arrow pointing from the loop up to the building.',
+    },
+    {
+      text: () => 'Cooling: the office, supermarket, ice rink and lab put heat into the loop. The clinic does both.',
+      alt: 'Five buildings below the loop, each with a blue arrow pointing up into the loop; the clinic’s arrow points both ways.',
+    },
+    {
+      text: () => 'Winter: sewer water and a data centre add heat when the buildings take more heat than they give.',
+      alt: 'Sewer heat and a data centre on the left of the loop, with orange arrows into it.',
+    },
+    {
+      text: () => 'Summer: a cooling tower and a river take heat away when the buildings give more heat than they take.',
+      alt: 'A cooling tower and a river on the right of the loop, with blue arrows out of it.',
+    },
+    {
+      text: () => 'One loop: water carries heat round the ring. Heat one building rejects can heat another.',
+      alt: 'The whole network: ten buildings, four plants and drops of water along the loop.',
+    },
+  ],
+  back: 'Back',
+  next: 'Next',
+  counter: (n: number, total: number) => `Step ${n} of ${total}`,
+  credit: 'Drawn with Sketchy (MIT); Kalam font (SIL Open Font License); Lucide icons (ISC).',
+} as const;
+
 export const SCALE_COPY = {
   label: 'Network size',
   note: (point: string) => `peak load; ${point} is the recommended minimum`,

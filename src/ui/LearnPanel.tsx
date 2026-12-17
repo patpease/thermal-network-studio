@@ -3,11 +3,13 @@
  * what each source does — short statements of fact with their sources. When
  * a site is drawn, its own facts come first.
  */
-import { LEARN_COPY } from '../config/copy';
+import { Fragment, useState } from 'react';
+
+import { LEARN_COPY, LOOP_COPY } from '../config/copy';
 import { DATA_SOURCES } from '../config/sources';
 import type { SiteMetrics } from '../engine/demand';
-import { REFERENCES, sections, siteFacts } from '../education/learn';
-import type { Fact, Formatters, RefId } from '../education/learn';
+import { LOOP_FIGURE_SIZE, loopFigure, REFERENCES, sections, siteFacts } from '../education/learn';
+import type { Fact, FigureStep, Formatters, RefId } from '../education/learn';
 import type { Site } from '../site/classify';
 import { M3_PER_MGD } from '../site/wastewater';
 import type { UnitSystem } from '../units/units';
@@ -53,6 +55,37 @@ function Facts({ facts }: { facts: readonly Fact[] }) {
   );
 }
 
+/** The network drawn as a loop, one step at a time (static SVGs from public/). */
+function LoopFigure({ steps }: { steps: readonly FigureStep[] }) {
+  const [i, setI] = useState(0);
+  const step = steps[i];
+  if (!step) return null;
+  return (
+    <section className="card" aria-labelledby="learn-loop">
+      <h2 id="learn-loop" className="card__heading">
+        {LOOP_COPY.heading}
+      </h2>
+      <p className="card__note">{LOOP_COPY.intro}</p>
+      <figure className="learn__figure">
+        <img src={step.src} alt={step.alt} width={LOOP_FIGURE_SIZE.width} height={LOOP_FIGURE_SIZE.height} loading="lazy" decoding="async" />
+        <figcaption aria-live="polite">
+          {step.text} <Refs refs={step.refs} />
+        </figcaption>
+      </figure>
+      <div className="learn__stepper">
+        <button type="button" className="button button--small" onClick={() => setI(i - 1)} disabled={i === 0}>
+          {LOOP_COPY.back}
+        </button>
+        <span className="learn__counter">{LOOP_COPY.counter(i + 1, steps.length)}</span>
+        <button type="button" className="button button--small" onClick={() => setI(i + 1)} disabled={i === steps.length - 1}>
+          {LOOP_COPY.next}
+        </button>
+      </div>
+      <p className="learn__credit">{LOOP_COPY.credit}</p>
+    </section>
+  );
+}
+
 export function LearnPanel({ site, metrics, units }: { site: Site | null; metrics: SiteMetrics | null; units: UnitSystem }) {
   const f = formatters(units);
   return (
@@ -66,12 +99,15 @@ export function LearnPanel({ site, metrics, units }: { site: Site | null; metric
         </section>
       )}
       {sections(f).map((s) => (
-        <section key={s.id} className="card" aria-labelledby={`learn-${s.id}`}>
-          <h2 id={`learn-${s.id}`} className="card__heading">
-            {s.title}
-          </h2>
-          <Facts facts={s.facts} />
-        </section>
+        <Fragment key={s.id}>
+          <section className="card" aria-labelledby={`learn-${s.id}`}>
+            <h2 id={`learn-${s.id}`} className="card__heading">
+              {s.title}
+            </h2>
+            <Facts facts={s.facts} />
+          </section>
+          {s.id === 'network' && <LoopFigure steps={loopFigure(f)} />}
+        </Fragment>
       ))}
       <section className="card" aria-labelledby="learn-refs">
         <h2 id="learn-refs" className="card__heading">

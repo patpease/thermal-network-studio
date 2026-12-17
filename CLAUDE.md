@@ -403,6 +403,12 @@ Things that looked right and were not:
   the map's own toolbar (drawing, placing) is rendered only on a phone, so a
   desk has one Finish button, not two. MapLibre only tracks window resizes;
   a ResizeObserver tells it when its pane is shown.
+- **The loop drawing on Learn** (`public/learn/ten-loop-*.svg`) is six
+  static SVGs drawn with Sketchy, shown in an `<img>` and stepped with
+  Back/Next. Source, export, crop and licences: `docs/explainers/ten-loop/`.
+  No temperature is drawn (the caption prints the band in the units shown),
+  and there is no link to open one alone: as a page the CSP refuses its
+  embedded font style.
 
 Things that looked right and were not:
 

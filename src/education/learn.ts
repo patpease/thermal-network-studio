@@ -15,7 +15,7 @@ import { TOWER_APPROACH } from '../engine/sources';
 import { AIR_SOURCE_LIMITS } from '../engine/heatpumps';
 import { BLE } from '../engine/grid';
 import type { Challenge } from '../challenges/challenges';
-import { SCOPE_STATEMENT } from '../config/copy';
+import { LOOP_COPY, SCOPE_STATEMENT } from '../config/copy';
 import { boreholeRoom, HOME_AVERAGE_HEAT_W, SUPERMARKET_HOMES, TRANSMISSION_KV } from '../site/classify';
 import { DESIGN_DIVERSITY } from '../engine/balance';
 import { SCALE_POINT_TONS, scaleOf } from '../engine/scale';
@@ -239,6 +239,31 @@ export function sections(f: Formatters): Section[] {
       ],
     },
   ];
+}
+
+export interface FigureStep extends Fact {
+  /** Served from public/: one SVG per step, drawn with Sketchy. */
+  readonly src: string;
+  readonly alt: string;
+}
+
+/** The drawings' size after crop-svg.mjs; tests/learn.test.ts checks every file. */
+export const LOOP_FIGURE_SIZE = { width: 586, height: 468 } as const;
+
+const LOOP_REFS: readonly (readonly RefId[])[] = [['heet', 'tool'], ['epri'], ['epri'], ['vctn', 'epri'], ['tool'], ['epri']];
+
+/**
+ * The network drawn as a loop, one step at a time. The drawings carry no
+ * temperatures; the loop's band is printed in the caption, in the units shown.
+ * Source and how to redraw: docs/explainers/ten-loop/README.md.
+ */
+export function loopFigure(f: Formatters): FigureStep[] {
+  return LOOP_COPY.steps.map((step, i) => ({
+    src: `/learn/ten-loop-${i + 1}.svg`,
+    alt: step.alt,
+    text: step.text(f.temperature(DEFAULT_BAND.min), f.temperature(DEFAULT_BAND.max)),
+    refs: LOOP_REFS[i] ?? ['tool'],
+  }));
 }
 
 /** Facts about the site that is drawn, against the same references. */
