@@ -360,3 +360,6 @@ export const BALANCE_COPY = {
   boreBalance: 'A bore field keeps its temperature over the years when the heat it gives and takes in a year are close.',
   boreRate: (x: string) => `Bore fields are counted at ${x} per borehole.`,
 } as const;
+
+/** The feedback form's words, kept beside where it posts. */
+export { FEEDBACK_COPY } from './feedback';

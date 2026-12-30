@@ -1,9 +1,10 @@
 import { useState } from 'react';
 
-import { BRAND } from '../config/branding';
+import { APP_VERSION, BRAND } from '../config/branding';
 import { SCOPE_STATEMENT, TOUR_COPY } from '../config/copy';
 import { DEFAULT_UNITS } from '../units/units';
 import type { UnitSystem } from '../units/units';
+import { FeedbackButton } from './FeedbackForm';
 import { Mark } from './Mark';
 import { SiteFooter } from './SiteFooter';
 import { ThemeIcon } from './ThemeIcon';
@@ -41,6 +42,7 @@ export function App() {
           <button type="button" className="button button--small tour-button" onClick={() => setTourRequest((n) => n + 1)}>
             {TOUR_COPY.button}
           </button>
+          <FeedbackButton context={`v${APP_VERSION}, ${units.toUpperCase()} units`} />
           <div className="unit-toggle" role="group" aria-label="Unit system">
             {(['ip', 'si'] as UnitSystem[]).map((system) => (
               <button

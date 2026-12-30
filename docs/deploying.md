@@ -75,6 +75,20 @@ The browser itself talks only to this Worker and to `tiles.openfreemap.org`
 (the basemap, D17). Those, plus Cloudflare's analytics beacon, are the only
 origins in the CSP.
 
+## Feedback: one secret
+
+The feedback form opens GitHub issues with one Worker secret,
+`GITHUB_FEEDBACK_TOKEN`: a fine-grained GitHub token with **Issues: read and
+write** on the tool repositories and nothing else. Add it under the Worker's
+Settings, Variables and Secrets, or with
+`npx wrangler secret put GITHUB_FEEDBACK_TOKEN`. Deploys keep it.
+
+Without it, or once it expires, the form still opens: it keeps the visitor's
+words and offers a prefilled GitHub issue or an email. A refused token is one
+line in Workers Logs, `{"event":"feedback","result":"refused","status":401}`.
+The rate limit (three a minute from one address) is in `wrangler.jsonc` and
+needs no setup.
+
 ## Before the first deploy
 
 ```bash
