@@ -364,7 +364,7 @@ h1, h2, h3, p, figure {
 
 .stat__note {
   font-size: 0.7rem;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .button-row {
@@ -528,13 +528,13 @@ select {
 }
 
 .context__row--unknown dt {
-  color: var(--ink-faint);
+  color: var(--ink-muted);
   font-weight: 500;
 }
 
 .attribution {
   font-size: 0.7rem;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 /* MapLibre's controls, on the suite's surfaces. */
@@ -1059,7 +1059,7 @@ select {
   width: 1.1rem;
   text-align: center;
   font-weight: 700;
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .goal--met .goal__mark {
@@ -1240,7 +1240,7 @@ a.button {
 }
 
 .learn__source-facts dt {
-  color: var(--ink-faint);
+  color: var(--ink-muted);
 }
 
 .learn__source-facts dd {

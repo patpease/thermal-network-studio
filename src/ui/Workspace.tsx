@@ -30,6 +30,7 @@ import { TOUR_STEPS } from '../education/tour';
 import { TOUR_DESIGNS, TOUR_FILE } from '../education/generated/tourDesigns';
 import { ResultsPanel } from './ResultsPanel';
 import { SitePanel } from './SitePanel';
+import { scrollInPanel } from './scrollInPanel';
 import type { ThemeChoice } from './theme';
 import { usePhone } from './usePhone';
 import { useSite } from './useSite';
@@ -85,7 +86,7 @@ export function Workspace({
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         const el = document.getElementById(anchor);
-        el?.scrollIntoView({ block: 'center' });
+        if (el) scrollInPanel(el, 'center');
         el?.focus({ preventScroll: true });
       }),
     );
@@ -243,7 +244,12 @@ export function Workspace({
     setTab(s.tab);
     setTour({ step: i, loading: false, error: null });
     if (s.focus) {
-      requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(s.focus!)?.scrollIntoView({ block: 'start', behavior: 'smooth' })));
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const el = document.getElementById(s.focus!);
+          if (el) scrollInPanel(el, 'start', 'smooth');
+        }),
+      );
     }
   };
 
