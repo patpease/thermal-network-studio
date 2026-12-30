@@ -3,10 +3,14 @@
  *
  * `index.ts` is the adapter Cloudflare loads; this is the judgement. The
  * relay's logic lives in `src/relay/relay.ts`; this file routes to it, holds
- * the ONE function in this runtime that can reach the network (pinned to an
- * exact host list), puts the security headers on everything, and caches
- * successes at the edge.
+ * the ONE function through which it can reach the network (pinned to an exact
+ * host list), puts the security headers on everything, and caches successes at
+ * the edge. Feedback reaches api.github.com and nothing else, in
+ * `src/feedback/feedback.ts`.
  */
+import { FEEDBACK_TOOL } from '../src/config/feedback';
+import { FEEDBACK_PATH, handleFeedback } from '../src/feedback/feedback';
+import type { FeedbackEnv } from '../src/feedback/feedback';
 import {
   buildingsCacheKey,
   handleBuildings,
@@ -25,7 +29,7 @@ import {
 } from '../src/relay/relay';
 import type { Fetcher, RelayResult } from '../src/relay/relay';
 
-export interface Env {
+export interface Env extends FeedbackEnv {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
@@ -80,7 +84,7 @@ export const HEADERS: Readonly<Record<string, string>> = {
 /** Overpass asks every client to identify itself. */
 const USER_AGENT = 'thermal-network-studio (https://github.com/patpease/thermal-network-studio)';
 
-/** The only code in this runtime that can reach the network. */
+/** The only code the relay can reach the network through. */
 export const pinnedFetch: Fetcher = async (url, init) => {
   const target = new URL(url);
   if (target.protocol !== 'https:' || !isAllowedHost(target.hostname)) {
@@ -132,6 +136,8 @@ export async function handle(
   const fetcher = options.fetcher ?? pinnedFetch;
   const cache = options.cache ?? null;
   const waitUntil = options.waitUntil ?? (() => {});
+
+  if (url.pathname === FEEDBACK_PATH) return json(await handleFeedback(request, env, FEEDBACK_TOOL));
 
   if (url.pathname.startsWith('/api/')) {
     const p = url.searchParams;
